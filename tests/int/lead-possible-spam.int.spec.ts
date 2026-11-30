@@ -311,9 +311,53 @@ describe('submitLead notifications', () => {
     expect(ownerSms).not.toHaveBeenCalled()
   })
 
-  it('too-fast submission: saved as spam, no email', async () => {
+  it('too fast + clean content (#201-like): spam, POSSIBLE SPAM owner email only', async () => {
     await submitLead({ status: 'idle' }, form({ startedAt: String(Date.now()) }))
     expect(leadStatus()).toBe('spam')
+    expect(sent).toHaveLength(1)
+    expect(sent[0].subject).toMatch(/^POSSIBLE SPAM/)
+    expect(autoReply).not.toHaveBeenCalled()
+    expect(ownerSms).not.toHaveBeenCalled()
+  })
+
+  it('too fast + sales pitch: spam, no email at all', async () => {
+    await submitLead(
+      { status: 'idle' },
+      form({
+        startedAt: String(Date.now()),
+        message: 'We specialize in electrical takeoff and cost estimating services.',
+      }),
+    )
+    expect(leadStatus()).toBe('spam')
     expect(sent).toHaveLength(0)
+    expect(autoReply).not.toHaveBeenCalled()
+    expect(ownerSms).not.toHaveBeenCalled()
+  })
+
+  it('too fast + failed bot challenge: spam, no email at all', async () => {
+    process.env.TURNSTILE_SECRET_KEY = 'secret'
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ json: async () => ({ success: false }) })),
+    )
+    await submitLead(
+      { status: 'idle' },
+      form({ startedAt: String(Date.now()), 'cf-turnstile-response': 'bad' }),
+    )
+    expect(leadStatus()).toBe('spam')
+    expect(sent).toHaveLength(0)
+  })
+
+  it('missing startedAt: spam (flagged), clean content -> POSSIBLE SPAM email only', async () => {
+    await submitLead({ status: 'idle' }, form({ startedAt: '' }))
+    expect(leadStatus()).toBe('spam')
+    expect(ownerSms).not.toHaveBeenCalled()
+    expect(autoReply).not.toHaveBeenCalled()
+  })
+
+  it('device clock 10s ahead: normal new lead', async () => {
+    await submitLead({ status: 'idle' }, form({ startedAt: String(Date.now() + 10_000) }))
+    expect(leadStatus()).toBe('new')
+    expect(sent[0].subject).not.toMatch(/POSSIBLE SPAM/)
   })
 })

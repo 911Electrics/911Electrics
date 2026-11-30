@@ -11,12 +11,14 @@ import { brandFromSettings } from '@/lib/email-template'
 import {
   isHardFlood,
   leadNotificationPlan,
+  resolveSpamFlag,
   scoreSpamContent,
   scoreSpamHeuristics,
   type SiteverifyResponse,
   type SpamFlag,
   TURNSTILE_ACTION,
   TURNSTILE_ALLOWED_HOSTNAMES,
+  TOO_FAST_REASON,
   type TurnstileResult,
   turnstileOutcome,
 } from '@/lib/lead-spam'
@@ -142,13 +144,19 @@ async function submitLeadImpl(_prev: LeadFormState, formData: FormData): Promise
     now: Date.now(),
     counts,
   })
-  let spamFlag: SpamFlag | null = heuristicReason
-    ? { kind: 'heuristic', reason: heuristicReason }
-    : null
+  // "Too fast" alone can be a real person (autofill, short message): it is
+  // decided after the content check below. Every other heuristic is final.
+  const tooFastOnly = heuristicReason === TOO_FAST_REASON
+  let spamFlag: SpamFlag | null =
+    heuristicReason && !tooFastOnly ? { kind: 'heuristic', reason: heuristicReason } : null
+  let turnstileFailedOnTooFast = false
   if (!spamFlag) {
     const turnstile = await verifyTurnstile(formData.get('cf-turnstile-response')?.toString(), ip)
     if (!turnstile.ok) {
-      if (turnstile.reject) {
+      if (tooFastOnly) {
+        // Too fast AND failed the bot challenge: keep today's silent save.
+        turnstileFailedOnTooFast = true
+      } else if (turnstile.reject) {
         // Missing/failed/forged token: never saved. The invisible widget gives
         // every real browser a token, so a person only sees this if the check
         // could not run; they can retry or call.
@@ -158,9 +166,10 @@ async function submitLeadImpl(_prev: LeadFormState, formData: FormData): Promise
           message:
             'We could not verify your request. Please try again, or call us at 747-255-8595.',
         }
+      } else {
+        // Cloudflare unreachable: saved as spam with a POSSIBLE SPAM owner alert.
+        spamFlag = { kind: 'challenge', reason: turnstile.reason }
       }
-      // Cloudflare unreachable: saved as spam with a POSSIBLE SPAM owner alert.
-      spamFlag = { kind: 'challenge', reason: turnstile.reason }
     }
   }
 
@@ -192,9 +201,15 @@ async function submitLeadImpl(_prev: LeadFormState, formData: FormData): Promise
 
   // Content flags (outside California, malformed user agent, sales/SEO
   // pitches, random names + phone-only message): saved as spam, no alert.
-  if (!spamFlag) {
-    const contentReason = scoreSpamContent({ ...data, userAgent })
-    if (contentReason) spamFlag = { kind: 'content', reason: contentReason }
+  if (turnstileFailedOnTooFast) {
+    spamFlag = { kind: 'heuristic', reason: `${TOO_FAST_REASON}; failed bot challenge` }
+  } else if (!spamFlag) {
+    // Too-fast-only + clean content -> POSSIBLE SPAM owner alert (no SMS, no
+    // auto-reply); too-fast + spammy content stays silent.
+    spamFlag = resolveSpamFlag(
+      tooFastOnly ? heuristicReason : null,
+      scoreSpamContent({ ...data, userAgent }),
+    )
   }
   const plan = leadNotificationPlan(spamFlag)
   // Controlled literal (never user input) — safe to interpolate into SQL.

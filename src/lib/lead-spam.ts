@@ -9,6 +9,9 @@
  */
 
 export const MIN_FILL_MS = 2000
+/** How far a visitor's device clock may run AHEAD of the server (phones drift). */
+export const MAX_CLOCK_SKEW_MS = 15_000
+export const TOO_FAST_REASON = 'Submitted faster than a person could fill the form'
 export const HARD_FLOOD_PER_HOUR = 25
 export const BURST_PER_10_MIN = 5
 export const BURST_PER_HOUR = 12
@@ -40,8 +43,12 @@ export function scoreSpamHeuristics({
   if (typeof honeypot === 'string' && honeypot.length > 0) {
     return 'Hidden honeypot field was filled'
   }
-  if (!Number.isFinite(startedAt) || now - startedAt < MIN_FILL_MS) {
-    return 'Submitted faster than a person could fill the form'
+  if (!Number.isFinite(startedAt) || startedAt <= 0) return TOO_FAST_REASON
+  const elapsed = now - startedAt
+  // A negative elapsed time within MAX_CLOCK_SKEW_MS means the visitor's clock
+  // runs ahead of ours, not that they were fast, so it is not flagged.
+  if (elapsed < -MAX_CLOCK_SKEW_MS || (elapsed >= 0 && elapsed < MIN_FILL_MS)) {
+    return TOO_FAST_REASON
   }
   if (counts.tenMin >= BURST_PER_10_MIN || counts.hour >= BURST_PER_HOUR) {
     return 'Many submissions from this IP in a short time'
@@ -317,6 +324,25 @@ export type LeadNotificationPlan = {
   possibleSpam: boolean
   customerAutoReply: boolean
   ownerSms: boolean
+}
+
+/**
+ * The time trap alone can catch a real person (autofill, a short message), so
+ * when "too fast" is the ONLY heuristic signal and the content is clean, the
+ * lead is still saved as spam but the owner gets the POSSIBLE SPAM alert.
+ * Content spam (pitches, out of state, malformed UA) keeps it silent.
+ */
+export function resolveSpamFlag(
+  heuristicReason: string | null,
+  contentReason: string | null,
+): SpamFlag | null {
+  if (heuristicReason === TOO_FAST_REASON) {
+    if (contentReason) return { kind: 'heuristic', reason: `${heuristicReason}; ${contentReason}` }
+    return { kind: 'challenge', reason: heuristicReason }
+  }
+  if (heuristicReason) return { kind: 'heuristic', reason: heuristicReason }
+  if (contentReason) return { kind: 'content', reason: contentReason }
+  return null
 }
 
 /** Which notifications a newly saved lead gets, based on its spam flag. */
