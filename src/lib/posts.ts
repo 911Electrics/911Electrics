@@ -170,6 +170,7 @@ export const getPublishedPosts = unstable_cache(
  * Preview-only (2026-12-01): lets a Vercel PREVIEW deployment render specific unpublished
  * drafts so Haik can review them. Always false on production (VERCEL_ENV === 'production'),
  * so production never serves drafts. Do not merge without removing or emptying this list.
+ * Hero swap 2026-12-01: cover is the Siemens meter-main photo (not the Tesla charger).
  */
 const PREVIEW_DRAFT_SLUGS = ['burbank-electrical-permits-bwp-service-upgrade']
 function allowPreviewDraft(slug: string): boolean {
