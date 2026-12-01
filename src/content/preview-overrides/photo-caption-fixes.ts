@@ -104,8 +104,8 @@ export function applyPostHeroOverride(
     slug === 'burbank-electrical-permits-bwp-service-upgrade'
   ) {
     const previewHero = jobPhoto(
-      201,
-      '/media/burbank-bwp-permits-cover-1024x576.webp',
+      202,
+      '/media/siemens-meter-main-cover-1024x576.webp',
       'Siemens meter-main panel our crew installed, with the meter and breaker door open on a stucco wall',
       1024,
       576,
