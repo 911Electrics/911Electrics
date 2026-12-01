@@ -71,16 +71,6 @@ export const POST_HERO_OVERRIDES: Record<string, MediaImage> = {
     1200,
     1600,
   ),
-  // Preview only, 2026-12-01 (Haik "yes" to swap the Tesla charger cover).
-  // Same file as media 201 after the swap. Do not merge this override with the preview branch
-  // unless the draft is going live; production never serves this unpublished slug.
-  'burbank-electrical-permits-bwp-service-upgrade': jobPhoto(
-    201,
-    '/media/burbank-bwp-permits-cover-1024x576.webp',
-    'Siemens meter-main panel our crew installed, with the meter and breaker door open on a stucco wall',
-    1024,
-    576,
-  ),
 }
 
 /** Service hero swaps, keyed by services.slug. Does not change house-rewiring (media 46 stays there). */
@@ -106,6 +96,23 @@ export function applyPostHeroOverride(
   metaImage: MediaImage | null = null,
 ): { hero: MediaImage | null; metaImage: MediaImage | null } {
   if (!PHOTO_CAPTION_FIXES_ENABLED) return { hero, metaImage }
+  // Preview-only (2026-12-01): force the Siemens meter-main cover + honest alt on the
+  // unpublished Burbank BWP post. Gated so a mistaken merge cannot change production
+  // (production also never serves this draft slug).
+  if (
+    process.env.VERCEL_ENV === 'preview' &&
+    slug === 'burbank-electrical-permits-bwp-service-upgrade'
+  ) {
+    const previewHero = jobPhoto(
+      201,
+      '/media/burbank-bwp-permits-cover-1024x576.webp',
+      'Siemens meter-main panel our crew installed, with the meter and breaker door open on a stucco wall',
+      1024,
+      576,
+    )
+    const replaceMeta = Boolean(hero && metaImage && hero.id === metaImage.id)
+    return { hero: previewHero, metaImage: replaceMeta ? previewHero : metaImage }
+  }
   const next = POST_HERO_OVERRIDES[slug]
   if (!next) return { hero, metaImage }
   const replaceMeta = Boolean(hero && metaImage && hero.id === metaImage.id)
