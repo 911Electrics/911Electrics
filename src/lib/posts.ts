@@ -229,7 +229,7 @@ export const getPostBySlug = unstable_cache(
       },
     }
   },
-  ['db-post-by-slug'],
+  ['db-post-by-slug', 'preview-hero-swap-2026-12-01'],
   { tags: ['posts'] },
 )
 
