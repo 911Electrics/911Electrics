@@ -71,6 +71,16 @@ export const POST_HERO_OVERRIDES: Record<string, MediaImage> = {
     1200,
     1600,
   ),
+  // Preview only, 2026-12-01 (Haik "yes" to swap the Tesla charger cover).
+  // Same file as media 201 after the swap. Do not merge this override with the preview branch
+  // unless the draft is going live; production never serves this unpublished slug.
+  'burbank-electrical-permits-bwp-service-upgrade': jobPhoto(
+    201,
+    '/media/burbank-bwp-permits-cover-1024x576.webp',
+    'Siemens meter-main panel our crew installed, with the meter and breaker door open on a stucco wall',
+    1024,
+    576,
+  ),
 }
 
 /** Service hero swaps, keyed by services.slug. Does not change house-rewiring (media 46 stays there). */
