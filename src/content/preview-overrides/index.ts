@@ -45,6 +45,8 @@ export const LIVE_OVERRIDE_PATHS = [
   '/electrician-eagle-rock-ca/',
   // Preview only, 2026-11-24. Not approved for production. Do not merge until Haik OKs go-live.
   '/electrician-baldwin-park-ca/',
+  // Highland Park compact rebuild, go-live approved by Haik 2026-12-06 1:05 PM PT.
+  '/electrician-highland-park-ca/',
 ] as const
 
 type DraftSpec = {
