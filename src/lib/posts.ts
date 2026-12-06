@@ -166,17 +166,6 @@ export const getPublishedPosts = unstable_cache(
   { tags: ['posts'] },
 )
 
-/**
- * Preview-only (2026-12-01): lets a Vercel PREVIEW deployment render specific unpublished
- * drafts so Haik can review them. Always false on production (VERCEL_ENV === 'production'),
- * so production never serves drafts. Do not merge without removing or emptying this list.
- * Hero swap 2026-12-01: cover is the Siemens meter-main photo (not the Tesla charger).
- */
-const PREVIEW_DRAFT_SLUGS = ['burbank-electrical-permits-bwp-service-upgrade']
-function allowPreviewDraft(slug: string): boolean {
-  return process.env.VERCEL_ENV === 'preview' && PREVIEW_DRAFT_SLUGS.includes(slug)
-}
-
 export const getPostBySlug = unstable_cache(
   async (slug: string): Promise<PostDetail | null> => {
     const rows = await query<{
@@ -193,8 +182,8 @@ export const getPostBySlug = unstable_cache(
     }>(
       `SELECT id, title, slug, content, hero_image_id, published_at, updated_at,
               meta_title, meta_description, meta_image_id
-       FROM posts WHERE slug = $1 AND (_status = 'published' OR $2::boolean) LIMIT 1`,
-      [slug, allowPreviewDraft(slug)],
+       FROM posts WHERE slug = $1 AND _status = 'published' LIMIT 1`,
+      [slug],
     )
     const p = rows[0]
     if (!p) return null
@@ -229,7 +218,7 @@ export const getPostBySlug = unstable_cache(
       },
     }
   },
-  ['db-post-by-slug', 'preview-hero-swap-2026-12-01'],
+  ['db-post-by-slug'],
   { tags: ['posts'] },
 )
 

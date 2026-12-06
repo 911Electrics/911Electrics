@@ -96,23 +96,6 @@ export function applyPostHeroOverride(
   metaImage: MediaImage | null = null,
 ): { hero: MediaImage | null; metaImage: MediaImage | null } {
   if (!PHOTO_CAPTION_FIXES_ENABLED) return { hero, metaImage }
-  // Preview-only (2026-12-01): force the Siemens meter-main cover + honest alt on the
-  // unpublished Burbank BWP post. Gated so a mistaken merge cannot change production
-  // (production also never serves this draft slug).
-  if (
-    process.env.VERCEL_ENV === 'preview' &&
-    slug === 'burbank-electrical-permits-bwp-service-upgrade'
-  ) {
-    const previewHero = jobPhoto(
-      202,
-      '/media/siemens-meter-main-cover-1024x576.webp',
-      'Siemens meter-main panel our crew installed, with the meter and breaker door open on a stucco wall',
-      1024,
-      576,
-    )
-    const replaceMeta = Boolean(hero && metaImage && hero.id === metaImage.id)
-    return { hero: previewHero, metaImage: replaceMeta ? previewHero : metaImage }
-  }
   const next = POST_HERO_OVERRIDES[slug]
   if (!next) return { hero, metaImage }
   const replaceMeta = Boolean(hero && metaImage && hero.id === metaImage.id)
