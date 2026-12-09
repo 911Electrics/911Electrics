@@ -74,6 +74,51 @@ const list = (ordered: boolean, items: LexNode[]): LexNode => ({
   direction: null,
 })
 
+const tableCell = (header: boolean, children: LexNode[]): LexNode => ({
+  type: 'tablecell',
+  headerState: header ? 1 : 0,
+  colSpan: 1,
+  rowSpan: 1,
+  format: '',
+  indent: 0,
+  version: 1,
+  children: [paragraph(children)],
+  direction: null,
+})
+
+const tableRow = (cells: LexNode[]): LexNode => ({
+  type: 'tablerow',
+  format: '',
+  indent: 0,
+  version: 1,
+  children: cells,
+  direction: null,
+})
+
+const table = (rows: LexNode[]): LexNode => ({
+  type: 'table',
+  format: '',
+  indent: 0,
+  version: 1,
+  children: rows,
+  direction: null,
+})
+
+/** Split a pipe-table row into trimmed cell strings (outer pipes optional). */
+const splitTableRow = (line: string): string[] => {
+  let s = line.trim()
+  if (s.startsWith('|')) s = s.slice(1)
+  if (s.endsWith('|')) s = s.slice(0, -1)
+  return s.split('|').map((c) => c.trim())
+}
+
+/** `|---|:---:|` style separator row. */
+const isTableSeparator = (line: string): boolean => {
+  const t = line.trim()
+  if (!t.includes('-') || !/^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?$/.test(t)) return false
+  return t.includes('|')
+}
+
 const quote = (children: LexNode[]): LexNode => ({
   type: 'quote',
   format: '',
@@ -201,6 +246,29 @@ export function markdownToLexical(md: string): RichTextData {
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
       flushPara()
       i += 1
+      continue
+    }
+
+    // Pipe table: header row, separator row, then body rows.
+    if (
+      trimmed.startsWith('|') &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1])
+    ) {
+      flushPara()
+      const header = splitTableRow(trimmed)
+      const rows: LexNode[] = [
+        tableRow(header.map((c) => tableCell(true, parseInline(c)))),
+      ]
+      i += 2
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        const cells = splitTableRow(lines[i])
+        // Pad/trim to the header width so every row has the same columns.
+        const fixed = header.map((_, idx) => cells[idx] ?? '')
+        rows.push(tableRow(fixed.map((c) => tableCell(false, parseInline(c)))))
+        i += 1
+      }
+      children.push(table(rows))
       continue
     }
 

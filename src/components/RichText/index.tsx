@@ -10,7 +10,7 @@ import { cn } from '@/utilities/ui'
  * Standalone renderer for stored Lexical rich-text JSON — Payload-free.
  *
  * Handles the node types present in this site's content (paragraph, heading,
- * list/listitem, link, quote, text with formatting, linebreak). Replaces the
+ * list/listitem, link, quote, table, text with formatting, linebreak). Replaces the
  * former @payloadcms/richtext-lexical/react renderer so the public render path
  * survives Payload's removal.
  */
@@ -110,6 +110,41 @@ function renderNode(node: SerializedLexicalNode, key: React.Key): React.ReactNod
             <figcaption className="mt-3 text-center text-sm text-navy-800">{caption}</figcaption>
           )}
         </figure>
+      )
+    }
+
+    case 'table':
+      // Scrolls sideways on narrow screens instead of squeezing the columns.
+      return (
+        <div className="not-prose my-6 overflow-x-auto" key={key}>
+          <table className="w-full min-w-[28rem] border-collapse text-left text-base text-navy-950">
+            <tbody>{renderChildren(node.children)}</tbody>
+          </table>
+        </div>
+      )
+
+    case 'tablerow':
+      return <tr key={key}>{renderChildren(node.children)}</tr>
+
+    case 'tablecell': {
+      // headerState bit 1 = row header (Lexical TableCellHeaderStates.ROW).
+      const isHeader = typeof node.headerState === 'number' && (node.headerState & 1) === 1
+      // Cell content is stored as a paragraph; show its inline content directly.
+      const inner = (node.children ?? []).flatMap((c) =>
+        c.type === 'paragraph' ? renderChildren(c.children) : [renderNode(c, 0)],
+      )
+      const Cell = isHeader ? 'th' : 'td'
+      return (
+        <Cell
+          className={cn(
+            'border border-border px-3 py-2 align-top',
+            isHeader && 'bg-gray-100 font-semibold',
+          )}
+          key={key}
+          scope={isHeader ? 'col' : undefined}
+        >
+          {inner}
+        </Cell>
       )
     }
 
