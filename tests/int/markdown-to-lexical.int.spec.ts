@@ -91,4 +91,46 @@ describe('markdownToLexical', () => {
     const kids = p.children as SerializedLexicalNode[]
     expect(kids.some((k) => k.format === IS_BOLD && k.text === '747-255-8595')).toBe(true)
   })
+  describe('pipe tables', () => {
+    const md = [
+      'Intro paragraph.',
+      '',
+      '| Home size | Range |',
+      '|---|---|',
+      '| Up to 1,000 sq ft | $6,000–$12,000 |',
+      '| **2,500+** sq ft | $20,000–$40,000+ |',
+      '',
+      'After paragraph.',
+    ].join('\n')
+
+    it('turns a pipe table into table > tablerow > tablecell nodes', () => {
+      const nodes = children(md)
+      expect(nodes.map((n) => n.type)).toEqual(['paragraph', 'table', 'paragraph'])
+      const rows = nodes[1].children as SerializedLexicalNode[]
+      expect(rows).toHaveLength(3)
+      expect(rows.every((r) => r.type === 'tablerow')).toBe(true)
+      const headerCells = rows[0].children as SerializedLexicalNode[]
+      expect(headerCells).toHaveLength(2)
+      expect(headerCells.every((c) => c.headerState === 1)).toBe(true)
+      const bodyCells = rows[1].children as SerializedLexicalNode[]
+      expect(bodyCells.every((c) => c.headerState === 0)).toBe(true)
+    })
+
+    it('keeps cell text and inline bold, and does not leak pipes into paragraphs', () => {
+      const rows = children(md)[1].children as SerializedLexicalNode[]
+      const lastRow = rows[2].children as SerializedLexicalNode[]
+      const firstPara = (lastRow[0].children as SerializedLexicalNode[])[0]
+      const textNodes = firstPara.children as SerializedLexicalNode[]
+      expect(textNodes[0]).toMatchObject({ text: '2,500+', format: IS_BOLD })
+      const paraTexts = children(md)
+        .filter((n) => n.type === 'paragraph')
+        .map((n) => JSON.stringify(n))
+      expect(paraTexts.join('')).not.toContain('|')
+    })
+
+    it('does not treat a lone pipe line without a separator row as a table', () => {
+      const nodes = children('| not | a table |\n\nplain')
+      expect(nodes.some((n) => n.type === 'table')).toBe(false)
+    })
+  })
 })
