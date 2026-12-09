@@ -8,6 +8,7 @@ import type { MediaImage, RichTextData, SerializedLexicalNode } from '@/db/types
 import { applyPostHeroOverride } from '@/content/preview-overrides/photo-caption-fixes'
 import { citiesMentionedIn } from '@/lib/auto-link-cities'
 import { nodePlainText, readingTime } from '@/lib/blog'
+import { previewFixturePost } from '@/content/preview-fixtures'
 
 export type PostSummary = {
   id: number
@@ -168,6 +169,9 @@ export const getPublishedPosts = unstable_cache(
 
 export const getPostBySlug = unstable_cache(
   async (slug: string): Promise<PostDetail | null> => {
+    // Preview-only fixture (VERCEL_ENV === 'preview'); never served on production.
+    const fixture = previewFixturePost(slug)
+    if (fixture) return fixture
     const rows = await query<{
       id: number
       title: string | null
