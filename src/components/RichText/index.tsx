@@ -117,7 +117,7 @@ function renderNode(node: SerializedLexicalNode, key: React.Key): React.ReactNod
       // Scrolls sideways on narrow screens instead of squeezing the columns.
       return (
         <div className="not-prose my-6 overflow-x-auto" key={key}>
-          <table className="w-full min-w-[28rem] border-collapse text-left text-base text-navy-950">
+          <table className="w-full min-w-[18rem] border-collapse text-left text-base text-navy-950">
             <tbody>{renderChildren(node.children)}</tbody>
           </table>
         </div>
