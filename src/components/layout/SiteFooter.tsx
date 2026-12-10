@@ -64,16 +64,28 @@ export async function SiteFooter() {
           <p className="mt-4 text-xs text-white/60">
             CA License #{siteSettings.licenseNumber} · {siteSettings.hoursLabel}
           </p>
-          {/* Worksmith Vendor badge (self-hosted SVG, Haik approved Dec 10, 2026) */}
-          <img
-            alt="911 Construction & Electric Inc. - Worksmith Vendor"
-            className="mt-4 h-[72px] w-[72px]"
-            decoding="async"
-            height={72}
-            loading="lazy"
-            src="/badges/worksmith-vendor-badge.svg"
-            width={72}
-          />
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {/* Worksmith Vendor badge (self-hosted SVG, Haik approved Dec 10, 2026) */}
+            <img
+              alt="911 Construction & Electric Inc. - Worksmith Vendor"
+              className="h-[72px] w-[72px]"
+              decoding="async"
+              height={72}
+              loading="lazy"
+              src="/badges/worksmith-vendor-badge.svg"
+              width={72}
+            />
+            {/* EVITP Certified Electrician text badge (our own design, no EVITP logo; Haik approved Dec 10, 2026) */}
+            <img
+              alt="Haik Hairapetian - EVITP Certified Electrician"
+              className="h-[72px] w-[72px]"
+              decoding="async"
+              height={72}
+              loading="lazy"
+              src="/badges/evitp-certified-electrician-badge.svg"
+              width={72}
+            />
+          </div>
         </div>
 
         {/* Services */}
