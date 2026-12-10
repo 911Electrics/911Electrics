@@ -75,16 +75,21 @@ export async function SiteFooter() {
               src="/badges/worksmith-vendor-badge.svg"
               width={72}
             />
-            {/* EVITP Certified Electrician text badge (our own design, no EVITP logo; Haik approved Dec 10, 2026) */}
-            <img
-              alt="Haik Hairapetian - EVITP Certified Electrician"
-              className="h-[72px] w-[72px]"
-              decoding="async"
-              height={72}
-              loading="lazy"
-              src="/badges/evitp-certified-electrician-badge.svg"
-              width={72}
-            />
+            {/* Official EVITP logo on a white tile with "Certified" underneath (Haik's request Dec 10, 2026) */}
+            <div className="flex h-[72px] w-[132px] flex-col items-center justify-center gap-[3px] rounded-lg bg-white px-2 pt-1.5 pb-[5px]">
+              <img
+                alt="EVITP Certified - Electric Vehicle Infrastructure Training Program"
+                className="h-[42px] w-auto"
+                decoding="async"
+                height={190}
+                loading="lazy"
+                src="/badges/evitp-logo.png"
+                width={437}
+              />
+              <span aria-hidden className="text-[12px] leading-none font-extrabold tracking-wide text-navy-950">
+                Certified
+              </span>
+            </div>
           </div>
         </div>
 
