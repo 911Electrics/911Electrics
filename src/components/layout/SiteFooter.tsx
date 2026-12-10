@@ -64,6 +64,16 @@ export async function SiteFooter() {
           <p className="mt-4 text-xs text-white/60">
             CA License #{siteSettings.licenseNumber} · {siteSettings.hoursLabel}
           </p>
+          {/* Worksmith Vendor badge (self-hosted SVG, Haik approved Dec 10, 2026) */}
+          <img
+            alt="911 Construction & Electric Inc. - Worksmith Vendor"
+            className="mt-4 h-[72px] w-[72px]"
+            decoding="async"
+            height={72}
+            loading="lazy"
+            src="/badges/worksmith-vendor-badge.svg"
+            width={72}
+          />
         </div>
 
         {/* Services */}
