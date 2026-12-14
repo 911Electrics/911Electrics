@@ -1,6 +1,10 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+// The page components import the lead form, which loads the DB client at import
+// time. CI has no DATABASE_URL, so stub the client (no queries are made here).
+vi.mock('@/db/client', () => ({ db: {}, sql: {} }))
 
 import { getPreviewOverride } from '@/content/preview-overrides'
 import { laEmergencyMetaDescription } from '@/lib/review-count-overrides'
