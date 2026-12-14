@@ -21,6 +21,7 @@ import {
   lexicalToPlainText,
   serviceSchema,
 } from '@/lib/schema-org'
+import { laEmergencyMetaDescription } from '@/lib/review-count-overrides'
 import { PreviewCompactPage } from '@/templates/PreviewCompactPage'
 
 export function ServicePage({
@@ -68,7 +69,16 @@ export function ServicePage({
 
   const json = jsonLdGraph(
     electricianSchema(siteSettings, { pagePath: `/${service.slug}/` }),
-    serviceSchema(service, siteSettings),
+    serviceSchema(
+      {
+        ...service,
+        meta: {
+          ...service.meta,
+          description: laEmergencyMetaDescription(service.slug, service.meta?.description),
+        },
+      },
+      siteSettings,
+    ),
     faqSchema(
       (service.faqs ?? []).map((f) => ({
         question: f.question,

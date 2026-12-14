@@ -40,7 +40,7 @@ export function TrustStrip({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                5.0 on Google (81 reviews)
+                5.0 on Google (83 reviews)
               </a>
               {' · '}
               <a
