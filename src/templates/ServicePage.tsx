@@ -48,7 +48,18 @@ export function ServicePage({
         heroImage={service.heroImage}
         json={jsonLdGraph(
           electricianSchema(siteSettings, { pagePath: `/${service.slug}/` }),
-          serviceSchema(service, siteSettings),
+          // LA emergency page renders this live compact branch; apply the same
+          // 79 -> 83 review-count override as the standard branch (Dec 14, 2026).
+          serviceSchema(
+            {
+              ...service,
+              meta: {
+                ...service.meta,
+                description: laEmergencyMetaDescription(service.slug, service.meta?.description),
+              },
+            },
+            siteSettings,
+          ),
           // FAQPage mirrors the 6 FAQs shown on the page (approved 2026-10-20 4:04 PM PT).
           faqSchema(
             preview.faqs.map((f) => ({
