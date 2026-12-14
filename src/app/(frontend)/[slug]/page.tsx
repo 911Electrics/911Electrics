@@ -151,17 +151,17 @@ const EMERGENCY_CITY_META_OVERRIDES: Record<string, { title: string; description
   '/emergency-electrician-west-hills-ca/': {
     title: '24/7 Emergency Electrician West Hills | 747-255-8595',
     description:
-      'Licensed 24/7 emergency electrician in West Hills. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (79 reviews).',
+      'Licensed 24/7 emergency electrician in West Hills. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (83 reviews).',
   },
   '/emergency-electrician-studio-city-ca/': {
     title: '24/7 Emergency Electrician Studio City | 747-255-8595',
     description:
-      'Licensed 24/7 emergency electrician in Studio City. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (79 reviews).',
+      'Licensed 24/7 emergency electrician in Studio City. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (83 reviews).',
   },
   '/emergency-electrician-beverly-hills-ca/': {
     title: '24/7 Emergency Electrician Beverly Hills | 747-255-8595',
     description:
-      'Licensed 24/7 emergency electrician in Beverly Hills. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (79 reviews).',
+      'Licensed 24/7 emergency electrician in Beverly Hills. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (83 reviews).',
   },
 }
 
