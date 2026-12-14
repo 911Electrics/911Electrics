@@ -14,6 +14,7 @@ import {
   getCityPageTemplate,
 } from '@/lib/queries'
 import { applyServiceDraft } from '@/content/service-drafts'
+import { laEmergencyMetaDescription } from '@/lib/review-count-overrides'
 import { retiredComboTarget, serviceCityPath } from '@/lib/service-city'
 import { getServiceCity } from '@/lib/service-city.server'
 import { getServiceBySlug, type ServiceDetail } from '@/lib/services'
@@ -171,7 +172,12 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   if (resolved.type === 'service') {
     const s = resolved.doc
-    return buildMeta({ ...s.meta, path: `/${s.slug}/`, fallbackTitle: s.title })
+    return buildMeta({
+      ...s.meta,
+      description: laEmergencyMetaDescription(s.slug, s.meta.description),
+      path: `/${s.slug}/`,
+      fallbackTitle: s.title,
+    })
   }
   if (resolved.type === 'city') {
     const c = resolved.doc
