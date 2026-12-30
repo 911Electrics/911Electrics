@@ -49,7 +49,7 @@ export function TrustStrip({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                5.0 on Yelp (46 reviews)
+                5.0 on Yelp (51 reviews)
               </a>
             </span>
           </li>
