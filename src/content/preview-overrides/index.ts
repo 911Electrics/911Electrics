@@ -1,3 +1,4 @@
+import { getPreviewCityHub } from '@/content/preview-cities'
 import type { RichTextData } from '@/db/types'
 import { markdownToLexical } from '@/lib/markdown-to-lexical'
 
@@ -92,6 +93,9 @@ const CITY_REWRITES_ENCINO_EAGLE_ROCK =
   cityRewritesEncinoEagleRock as unknown as Record<string, PreviewOverride>
 
 export function getPreviewOverride(path: string): PreviewOverride | null {
+  // Preview-only city hubs (null on production; see content/preview-cities).
+  const previewCityHub = getPreviewCityHub(path)
+  if (previewCityHub) return previewCityHub
   if (!(LIVE_OVERRIDE_PATHS as readonly string[]).includes(path)) return null
   const live =
     (pages as unknown as Record<string, PreviewOverride>)[path] ??

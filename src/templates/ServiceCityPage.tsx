@@ -64,6 +64,8 @@ export function ServiceCityPage({
   // Service names read naturally lowercased mid-sentence ("need panel upgrades in…"),
   // but the acronym must stay uppercase ("EV charger installation"), not "ev".
   const svcLower = service.navLabel.toLowerCase().replace(/\bev\b/g, 'EV')
+  // Code-managed preview cities use plain punctuation; every DB city renders exactly as before.
+  const plain = city.plainPunctuation === true
 
   // Service FAQs + the city's own FAQs — each combo page carries a FAQ set
   // (and FAQ schema) no other page has, instead of a copy of the service's.
@@ -127,13 +129,24 @@ export function ServiceCityPage({
 
       <section className="py-16">
         <div className="container max-w-4xl">
-          <p className="text-lg leading-relaxed text-navy-900">
-            Need {svcLower} in {city.cityName}
-            {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
-            contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
-            surrounding area — with the permits, code compliance and clean workmanship every job
-            deserves.
-          </p>
+          {/* Code-managed preview cities get plain punctuation; DB cities keep the original markup verbatim. */}
+          {plain ? (
+            <p className="text-lg leading-relaxed text-navy-900">
+              Need {svcLower} in {city.cityName}
+              {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
+              contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
+              surrounding area, with the permits, code compliance and clean workmanship every job
+              deserves.
+            </p>
+          ) : (
+            <p className="text-lg leading-relaxed text-navy-900">
+              Need {svcLower} in {city.cityName}
+              {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
+              contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
+              surrounding area — with the permits, code compliance and clean workmanship every job
+              deserves.
+            </p>
+          )}
           {guideLink && (
             <p className="mt-4 text-lg leading-relaxed text-navy-900">
               {guideLink.lead}{' '}
@@ -196,7 +209,7 @@ export function ServiceCityPage({
 
       <FAQAccordion
         faqs={faqs.length ? faqs : null}
-        heading={`${service.navLabel} in ${city.cityName} — FAQs`}
+        heading={`${service.navLabel} in ${city.cityName}${plain ? ':' : ' —'} FAQs`}
       />
 
       <section className="bg-card py-16">
