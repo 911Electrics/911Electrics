@@ -28,7 +28,7 @@ export default async function ServicesIndexPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-white/80">
             {getServicesHubHeader(
-              'Residential and commercial electrical work — from urgent repairs to complete new construction wiring. Licensed, bonded and insured.',
+              'Residential and commercial electrical work, from urgent repairs to complete new construction wiring. Licensed, bonded and insured.',
             )}
           </p>
         </div>

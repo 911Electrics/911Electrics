@@ -10,14 +10,14 @@ export default function NotFound() {
           <Zap aria-hidden className="size-9" />
         </span>
         <p className="mt-6 text-sm font-semibold tracking-widest text-amber-accent uppercase">
-          404 — Page Not Found
+          404, Page Not Found
         </p>
         <h1 className="mt-3 text-3xl font-bold text-balance md:text-5xl">
           Looks like this circuit is dead.
         </h1>
         <p className="mt-4 text-lg text-white/80">
           The page you&apos;re looking for doesn&apos;t exist or has moved. If you need an
-          electrician, we&apos;re still very much live — 24/7.
+          electrician, we&apos;re still very much live, 24/7.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a

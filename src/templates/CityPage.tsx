@@ -307,7 +307,7 @@ export function CityPage({
         </section>
       )}
 
-      <FAQAccordion faqs={faqs} heading={`Electrician in ${city.cityName} — FAQs`} />
+      <FAQAccordion faqs={faqs} heading={`Electrician in ${city.cityName}, FAQs`} />
 
       <CTABanner
         body={template.ctaBody ? interpolateString(template.ctaBody, tokens) : null}

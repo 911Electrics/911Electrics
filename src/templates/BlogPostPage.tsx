@@ -188,7 +188,7 @@ export async function BlogPostPage({
       )}
 
       <CTABanner
-        body="Talk to a licensed electrician today — free estimates, 24/7 emergency service."
+        body="Talk to a licensed electrician today, free estimates, 24/7 emergency service."
         heading="Have an electrical project in mind?"
         phone={siteSettings.phone}
       />

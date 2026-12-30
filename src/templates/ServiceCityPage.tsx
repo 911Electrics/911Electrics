@@ -143,7 +143,7 @@ export function ServiceCityPage({
               Need {svcLower} in {city.cityName}
               {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
               contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
-              surrounding area — with the permits, code compliance and clean workmanship every job
+              surrounding area, with the permits, code compliance and clean workmanship every job
               deserves.
             </p>
           )}
@@ -209,7 +209,7 @@ export function ServiceCityPage({
 
       <FAQAccordion
         faqs={faqs.length ? faqs : null}
-        heading={`${service.navLabel} in ${city.cityName}${plain ? ':' : ' —'} FAQs`}
+        heading={`${service.navLabel} in ${city.cityName}${plain ? ':' : ','} FAQs`}
       />
 
       <section className="bg-card py-16">

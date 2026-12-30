@@ -26,7 +26,7 @@ export default async function ServiceAreasPage() {
             Chargers
           </h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Fast response across {cities.length}+ communities — find your neighborhood below.
+            Fast response across {cities.length}+ communities. Find your neighborhood below.
           </p>
         </div>
       </header>
@@ -50,7 +50,7 @@ export default async function ServiceAreasPage() {
       </section>
 
       <CTABanner
-        body="Don't see your city? We likely still serve you — give us a call."
+        body="Don't see your city? We likely still serve you. Give us a call."
         heading="Serving All of Greater Los Angeles"
         phone={siteSettings.phone}
       />

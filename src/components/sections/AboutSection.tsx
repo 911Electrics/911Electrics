@@ -11,7 +11,7 @@ const CREDENTIALS = [
   {
     icon: BadgeCheck,
     title: 'EVITP Certified',
-    text: 'Certified by the Electric Vehicle Infrastructure Training Program — required for EV charger installation rebate & incentive programs.',
+    text: 'Certified by the Electric Vehicle Infrastructure Training Program, required for EV charger installation rebate & incentive programs.',
   },
   {
     icon: ShieldCheck,
@@ -26,12 +26,12 @@ const CREDENTIALS = [
   {
     icon: BatteryCharging,
     title: 'Tesla Certified Installer',
-    text: 'Tesla Energy Certified Installer — completed Tesla Energy training for Tesla charging and energy product installations.',
+    text: 'Tesla Energy Certified Installer, completed Tesla Energy training for Tesla charging and energy product installations.',
   },
   {
     icon: Award,
     title: 'SCE Charge Ready Home',
-    text: 'SCE Charge Ready Home installer — qualified for SCE rebate and incentive programs.',
+    text: 'SCE Charge Ready Home installer, qualified for SCE rebate and incentive programs.',
   },
 ]
 
