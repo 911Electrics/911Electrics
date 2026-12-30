@@ -111,7 +111,7 @@ export async function submitLead(_prev: LeadFormState, formData: FormData): Prom
     Sentry.captureException(err)
     return {
       status: 'error',
-      message: 'Something went wrong — please call 747-255-8595.',
+      message: 'Something went wrong. Please call 747-255-8595.',
     }
   }
 }
@@ -258,7 +258,7 @@ async function submitLeadImpl(_prev: LeadFormState, formData: FormData): Promise
     console.error('Failed to save lead', err)
     return {
       status: 'error',
-      message: 'Something went wrong — please call us at 747-255-8595.',
+      message: 'Something went wrong. Please call us at 747-255-8595.',
     }
   }
 

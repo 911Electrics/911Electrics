@@ -24,7 +24,7 @@ export default async function AboutPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-white/75">
             A licensed, bonded, and insured electrical contractor (Lic. #
-            {siteSettings.licenseNumber}) serving Los Angeles and the surrounding cities — from
+            {siteSettings.licenseNumber}) serving Los Angeles and the surrounding cities, from
             emergency repairs and panel upgrades to EV chargers, rewiring, and new construction.
           </p>
         </div>

@@ -20,7 +20,7 @@ export default async function ContactPage() {
             Contact 911 Construction &amp; Electric in Los Angeles, CA
           </h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Call, email, or send the form below — we answer 24/7 for emergencies and respond to
+            Call, email, or send the form below. We answer 24/7 for emergencies and respond to
             quote requests fast.
           </p>
         </div>
