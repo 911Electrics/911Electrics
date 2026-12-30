@@ -64,7 +64,7 @@ export async function SiteHeader() {
         <div className="container flex items-center justify-between gap-4 py-1.5 text-xs sm:text-sm">
           <p className="flex items-center gap-1.5">
             <ShieldCheck aria-hidden className="size-4 text-amber-accent" />
-            <span>Licensed &amp; Insured — Lic. #{siteSettings.licenseNumber}</span>
+            <span>Licensed &amp; Insured, Lic. #{siteSettings.licenseNumber}</span>
           </p>
           <p className="hidden items-center gap-1.5 sm:flex">
             <Zap aria-hidden className="size-4 text-amber-accent" />
