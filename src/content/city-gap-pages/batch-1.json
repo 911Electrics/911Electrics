@@ -49,7 +49,21 @@
       "source": "Yelp",
       "quote": "I called couple companies on Saturday for light fixture issue I was having. I got a hold of Harry from 911 Electric. They came out the same day and fixed the issue. Apparently I had a issue with my circuit breaker. They replaced my circuit breaker and everything was back to normal. Thank you 911 Electric, I will make sure I will call you guys back for any electrical work. Thank you so much !!!!!!!!!!!!!"
     },
-    "reviewHeading": "A repair customer's review"
+    "reviewHeading": "A repair customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/open-meter-panel-breaker-work.webp",
+        "caption": "Breaker work on an open meter and panel by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/ac-condenser-disconnect.webp",
+        "caption": "AC disconnect and wiring at an outdoor condenser, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-panel-upgrades-south-pasadena-ca/",
@@ -101,7 +115,21 @@
       "source": "Yelp",
       "quote": "I recently bought a house and during the inspection I was told that I would need to upgrade my panel. I called several companies off yelp to get an idea of what it would cost me. The best deal I got was with 911 Electric. I can just say so many good stuff about this company. The guys came out the first day and explained to me that before anything to be done I would need to contact my utility company. They explained to me step by step of what I would need to do. They gave me a time frame of how long it would take and I can say they were right on point. They pulled the permits for me and on the day of inspection made sure everything went smooth. I recommend 911 Electric to any person that needs any electrical work, they also told me to install security system, which I told them I would call in the next couple of months! Thank you guys for the great service!!!"
     },
-    "reviewHeading": "A panel upgrade customer's review"
+    "reviewHeading": "A panel upgrade customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/siemens-panel-upgrade-exterior.webp",
+        "caption": "A Siemens panel upgrade by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/200-amp-combination-panel.webp",
+        "caption": "A 200-amp combination meter panel installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/ev-charger-installation-south-pasadena-ca/",
@@ -153,7 +181,21 @@
       "source": "Google",
       "quote": "I called 911 Construction & Electric to get Tesla wall connector installed at my house. Their pricing was great and they took care of all the permit applications for me. Everything got started within two weeks. 2 days after job was finished the inspection was passed."
     },
-    "reviewHeading": "An EV charger customer's review"
+    "reviewHeading": "An EV charger customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/iyilo-ev-charger.webp",
+        "caption": "An IYILO EV charger installed by our crew.",
+        "width": 1200,
+        "height": 1276
+      },
+      {
+        "url": "/job-photos/tesla-charger-new-panel.webp",
+        "caption": "A Tesla charger and a new electrical panel installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/new-construction-electrical-south-pasadena-ca/",
@@ -205,7 +247,21 @@
       "source": "Yelp",
       "quote": "911 construction and electric was highly recommended to me by a friend for many years that we mutually worked on. It was a major project and can't tell you enough about this crew. I'm completely satisfied with their professionalism and dedication, and I'm glad to have been introduced to them.I will confidently recommend them without a doubt, try them for yourself and see, I guarantee that you'll be pleased with your choice."
     },
-    "reviewHeading": "A customer's review of a major project"
+    "reviewHeading": "A customer's review of a major project",
+    "photos": [
+      {
+        "url": "/job-photos/new-construction-framing.webp",
+        "caption": "A new construction site in the framing stage, where our crew worked.",
+        "width": 1525,
+        "height": 1200
+      },
+      {
+        "url": "/job-photos/underground-conduit-trench.webp",
+        "caption": "Trenching for an underground electrical run, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/lighting-installation-upgrades-south-pasadena-ca/",
@@ -257,7 +313,21 @@
       "source": "Yelp",
       "quote": "Our bathroom fixture was getting old so we decided to call a few electricians and get an estimate on how much it'll cost to install recess lights for a more modern look. Harry gave me an amazing price and agreed for them to come and install it. They did an amazing job and had EXCELLENT customer service. They did not make a mess in my house and left everything as it was before they began their work. Thank you 911 electric, will contact you again!"
     },
-    "reviewHeading": "A lighting customer's review"
+    "reviewHeading": "A lighting customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/kitchen-island-led-lighting.webp",
+        "caption": "Kitchen lighting with LED strips under the island counter, by our crew.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "url": "/job-photos/kitchen-dining-cove-recessed-lighting.webp",
+        "caption": "Recessed and cove lighting in a kitchen and dining area, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/emergency-electrician-south-pasadena-ca/",
@@ -309,7 +379,21 @@
       "source": "Yelp",
       "quote": "I called 911 Electric at 9pm and they arrived at my house before 10pm. … At 9:40pm Mike arrived at our house and fixed the problem. The breaker was burned. He replaced the breaker and the lights came on again."
     },
-    "reviewHeading": "An emergency customer's review"
+    "reviewHeading": "An emergency customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/exterior-disconnect-switches.webp",
+        "caption": "Disconnect switches installed by our crew on an exterior wall.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/wiring-in-enclosure.webp",
+        "caption": "Wiring work in progress inside an enclosure, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-repairs-sierra-madre-ca/",
@@ -361,7 +445,21 @@
       "source": "Yelp",
       "quote": "I highly recommend this company! They came out to help with some electrical work after the Eaton Canyon Fire, and I couldn't have been happier with their service. They were fast, prompt, professional, and very informative throughout the entire process. They took the time to explain what needed to be done and made sure everything was handled properly. Especially after everything we've been dealing with following the fire, it was a huge relief to have a company that was reliable and responsive. Great communication, great service, and very professional from start to finish. I would definitely recommend them to anyone who needs electrical work!"
     },
-    "reviewHeading": "A customer's review"
+    "reviewHeading": "A customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/wiring-in-enclosure.webp",
+        "caption": "Wiring work in progress inside an enclosure, by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/exterior-disconnect-switches.webp",
+        "caption": "Disconnect switches installed by our crew on an exterior wall.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-panel-upgrades-sierra-madre-ca/",
@@ -413,7 +511,21 @@
       "source": "Google",
       "quote": "I recently had my entire house rewired, including a full upgrade of the main electrical panel, and I couldn’t be happier with the results. From start to finish, they were very professional, knowledgeable, and incredibly thorough. They took the time to explain every step of the process, answered all my questions, and made sure the work was done safely and up to code. … They were punctual, respectful of my home, and kept everything clean throughout the project. …"
     },
-    "reviewHeading": "A panel upgrade customer's review"
+    "reviewHeading": "A panel upgrade customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/meter-main-panel-upgrade.webp",
+        "caption": "A meter-main panel upgrade by our crew.",
+        "width": 1200,
+        "height": 1455
+      },
+      {
+        "url": "/job-photos/panel-upgrade-exterior-view.webp",
+        "caption": "Exterior view of a panel upgrade by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/ev-charger-installation-sierra-madre-ca/",
@@ -465,7 +577,21 @@
       "source": "Yelp",
       "quote": "Haik and his team installed an EV charger. They assisted me very quickly and did a really clean and high quality job. Haik is also EVITP certified and so that helped me apply to a rebate through SCAQMD's Replace your Ride program."
     },
-    "reviewHeading": "An EV charger customer's review"
+    "reviewHeading": "An EV charger customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/plug-in-ev-charger-outlet.webp",
+        "caption": "A plug-in EV charger on a dedicated outlet, installed by our crew.",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "url": "/job-photos/ev-charger-conduit-rough-in.webp",
+        "caption": "Conduit rough-in for an EV charger circuit, by our crew.",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
   },
   {
     "path": "/new-construction-electrical-sierra-madre-ca/",
@@ -517,7 +643,21 @@
       "source": "Google",
       "quote": "911 Construction & Electric handled the complete electrical rewiring of my home, and I couldn’t be more impressed with their work. From start to finish, they delivered an amazing job. The team was professional, efficient, and made the entire process seamless for us. Passed all permits and inspections without any issues. Their attention to detail and commitment to quality gave us complete peace of mind. I highly recommend them."
     },
-    "reviewHeading": "A customer's review"
+    "reviewHeading": "A customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/new-construction-foundation-framing.webp",
+        "caption": "A new construction job in the early framing stage, where our crew worked.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/side-yard-conduit-trench.webp",
+        "caption": "A side-yard trench for underground electrical conduit, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/lighting-installation-upgrades-sierra-madre-ca/",
@@ -569,7 +709,21 @@
       "source": "Google",
       "quote": "I live in Sierra Madre and recently called 911 Construction & Electric Inc. to install a light in my laundry area. From start to finish, their service was excellent! They responded quickly, arrived on time, and got the job done efficiently. The quality of their work was top-notch, and they left everything neat and clean. I really appreciated how professional and friendly the team was. …"
     },
-    "reviewHeading": "A Sierra Madre lighting customer's review"
+    "reviewHeading": "A Sierra Madre lighting customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/ring-pendant-cove-lighting.webp",
+        "caption": "Custom ring pendant and cove lighting by our crew.",
+        "width": 1388,
+        "height": 1200
+      },
+      {
+        "url": "/job-photos/patio-cover-recessed-lighting.webp",
+        "caption": "Recessed lighting in a patio cover, installed by our crew.",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
   },
   {
     "path": "/emergency-electrician-sierra-madre-ca/",
@@ -621,7 +775,21 @@
       "source": "Yelp",
       "quote": "It was around 9:30pm and no one was to make an emergency visit-- until I finally got a hold of Harry with 911 Electric. I was surprised that he was able to make an emergency visit on Labor Day. Harry came out at 10pm … within 30 minutes of coming out my problem was fixed."
     },
-    "reviewHeading": "An emergency customer's review"
+    "reviewHeading": "An emergency customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/open-meter-panel-breaker-work.webp",
+        "caption": "Breaker work on an open meter and panel by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/siemens-panel-upgrade-exterior.webp",
+        "caption": "A Siemens panel upgrade by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-repairs-san-marino-ca/",
@@ -673,7 +841,21 @@
       "source": "Yelp",
       "quote": "We are very happy with their services - we just bought a house and guys did a great job re-wiring it plus installing and changing LED lights. Very professional, polite and reasonable prices. I would absolutely recommend using this company for any of your electrical needs."
     },
-    "reviewHeading": "A customer's review"
+    "reviewHeading": "A customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/ac-condenser-disconnect.webp",
+        "caption": "AC disconnect and wiring at an outdoor condenser, by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/open-meter-panel-breaker-work.webp",
+        "caption": "Breaker work on an open meter and panel by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/ev-charger-installation-san-marino-ca/",
@@ -725,7 +907,21 @@
       "source": "Google",
       "quote": "They recently installed a Tesla charger at our home and they were great to work with! They responded quickly when we reached out for an estimate, explained the process and timeline, and got the job done just as described. Would definitely hire them again for other projects based on how well this went!"
     },
-    "reviewHeading": "An EV charger customer's review"
+    "reviewHeading": "An EV charger customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/tesla-wall-connector-charging.webp",
+        "caption": "A Tesla Wall Connector installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/ev-charger-sub-panel.webp",
+        "caption": "A sub-panel for an EV charger circuit, installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/new-construction-electrical-san-marino-ca/",
@@ -777,7 +973,21 @@
       "source": "Google",
       "quote": "I own a house and needed to upgrade the electrical power for the entire property. I called 911 Construction & Electric Inc., and they did an absolutely amazing job. Their team was professional, knowledgeable, and handled the project with precision from start to finish. The upgrade was done quickly, safely. I highly recommend 911 Construction & Electric Inc. to anyone who needs reliable electrical work done."
     },
-    "reviewHeading": "A customer's review"
+    "reviewHeading": "A customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/new-construction-framing.webp",
+        "caption": "A new construction site in the framing stage, where our crew worked.",
+        "width": 1525,
+        "height": 1200
+      },
+      {
+        "url": "/job-photos/side-yard-conduit-trench.webp",
+        "caption": "A side-yard trench for underground electrical conduit, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/lighting-installation-upgrades-san-marino-ca/",
@@ -829,7 +1039,21 @@
       "source": "Yelp",
       "quote": "My husband and I are very happy with the services this guys provided. This was our second time using them and as usual they didn't disappoint. They did our entire house recessed lights in a very short amount of time. Super fast and Clean work. We highly recommend them to everyone for all their electrical needs. Definitely will use them again!!!"
     },
-    "reviewHeading": "A lighting customer's review"
+    "reviewHeading": "A lighting customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/closet-lighting.webp",
+        "caption": "Closet lighting installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/kitchen-island-led-lighting.webp",
+        "caption": "Kitchen lighting with LED strips under the island counter, by our crew.",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
   },
   {
     "path": "/emergency-electrician-san-marino-ca/",
@@ -881,7 +1105,21 @@
       "source": "Yelp",
       "quote": "911 Construction & Electric helped me yesterday night, when I had an emergency issue with my panel. They came out at night and fixed it. Thank you again."
     },
-    "reviewHeading": "An emergency customer's review"
+    "reviewHeading": "An emergency customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/wiring-in-enclosure.webp",
+        "caption": "Wiring work in progress inside an enclosure, by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/200-amp-combination-panel.webp",
+        "caption": "A 200-amp combination meter panel installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-repairs-monrovia-ca/",
@@ -933,7 +1171,21 @@
       "source": "Google",
       "quote": "I had an electrical service that was in middle of night and they came out and did n emergency service call. Fixed the issue and next day came and resolved the problem overall. Thank you 911 Construction & Electric for the service call."
     },
-    "reviewHeading": "A customer's review"
+    "reviewHeading": "A customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/exterior-disconnect-switches.webp",
+        "caption": "Disconnect switches installed by our crew on an exterior wall.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/wiring-in-enclosure.webp",
+        "caption": "Wiring work in progress inside an enclosure, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/electrical-panel-upgrades-monrovia-ca/",
@@ -985,7 +1237,21 @@
       "source": "Yelp",
       "quote": "I recently bought a house and during the inspection I was told that I would need to upgrade my panel. I called several companies off yelp to get an idea of what it would cost me. The best deal I got was with 911 Electric. I can just say so many good stuff about this company. The guys came out the first day and explained to me that before anything to be done I would need to contact my utility company. They explained to me step by step of what I would need to do. They gave me a time frame of how long it would take and I can say they were right on point. They pulled the permits for me and on the day of inspection made sure everything went smooth. I recommend 911 Electric to any person that needs any electrical work, they also told me to install security system, which I told them I would call in the next couple of months! Thank you guys for the great service!!!"
     },
-    "reviewHeading": "A panel upgrade customer's review"
+    "reviewHeading": "A panel upgrade customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/200-amp-combination-panel.webp",
+        "caption": "A 200-amp combination meter panel installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/meter-main-panel-upgrade.webp",
+        "caption": "A meter-main panel upgrade by our crew.",
+        "width": 1200,
+        "height": 1455
+      }
+    ]
   },
   {
     "path": "/ev-charger-installation-monrovia-ca/",
@@ -1037,7 +1303,21 @@
       "source": "Yelp",
       "quote": "I got an electric car charger installed and the were so helpful with going through my HOA and did a wonderful job. I would highly recommend their services!"
     },
-    "reviewHeading": "An EV charger customer's review"
+    "reviewHeading": "An EV charger customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/tesla-charger-new-panel.webp",
+        "caption": "A Tesla charger and a new electrical panel installed by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/plug-in-ev-charger-outlet.webp",
+        "caption": "A plug-in EV charger on a dedicated outlet, installed by our crew.",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
   },
   {
     "path": "/new-construction-electrical-monrovia-ca/",
@@ -1089,7 +1369,21 @@
       "source": "Yelp",
       "quote": "911 construction and electric was highly recommended to me by a friend for many years that we mutually worked on. It was a major project and can't tell you enough about this crew. I'm completely satisfied with their professionalism and dedication, and I'm glad to have been introduced to them.I will confidently recommend them without a doubt, try them for yourself and see, I guarantee that you'll be pleased with your choice."
     },
-    "reviewHeading": "A customer's review of a major project"
+    "reviewHeading": "A customer's review of a major project",
+    "photos": [
+      {
+        "url": "/job-photos/new-construction-foundation-framing.webp",
+        "caption": "A new construction job in the early framing stage, where our crew worked.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/underground-conduit-trench.webp",
+        "caption": "Trenching for an underground electrical run, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   },
   {
     "path": "/lighting-installation-upgrades-monrovia-ca/",
@@ -1141,7 +1435,21 @@
       "source": "Yelp",
       "quote": "I have a new fan and wanted to install it and I called 911 Construction & Electric. The installation was done quickly, the work was very clean, and they made sure everything was working perfectly before leaving. I really appreciated their professionalism and attention to detail. Highly recommend them for any electrical work."
     },
-    "reviewHeading": "A lighting customer's review"
+    "reviewHeading": "A lighting customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/commercial-hallway-lighting.webp",
+        "caption": "Commercial hallway lighting by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/ring-pendant-cove-lighting.webp",
+        "caption": "Custom ring pendant and cove lighting by our crew.",
+        "width": 1388,
+        "height": 1200
+      }
+    ]
   },
   {
     "path": "/emergency-electrician-monrovia-ca/",
@@ -1193,6 +1501,20 @@
       "source": "Yelp",
       "quote": "I called 911 Electric at 9pm and they arrived at my house before 10pm. … At 9:40pm Mike arrived at our house and fixed the problem. The breaker was burned. He replaced the breaker and the lights came on again."
     },
-    "reviewHeading": "An emergency customer's review"
+    "reviewHeading": "An emergency customer's review",
+    "photos": [
+      {
+        "url": "/job-photos/open-meter-panel-breaker-work.webp",
+        "caption": "Breaker work on an open meter and panel by our crew.",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "url": "/job-photos/ac-condenser-disconnect.webp",
+        "caption": "AC disconnect and wiring at an outdoor condenser, by our crew.",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
   }
 ]

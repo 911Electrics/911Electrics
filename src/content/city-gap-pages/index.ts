@@ -7,11 +7,16 @@
  * (utility, permit office, housing stock, neighborhoods), FAQs and an optional real review
  * already shown elsewhere on the site. Pure data, no DB/server imports.
  *
- * PREVIEW ONLY: getCityGapPage() returns null unless cityGapPagesEnabled() (Vercel preview
- * deployments), and on production the same paths stay in RETIRED_COMBOS and keep 301ing.
- * Every path here must be listed in CITY_GAP_REBUILT_PATHS (tests/int/city-gap-pages.int.spec.ts).
+ * Batch 1 is live (CITY_GAP_LIVE_PATHS). Later batches are preview only (CITY_GAP_PREVIEW_PATHS):
+ * getCityGapPage() returns them only when cityGapPagesEnabled() (Vercel preview deployments),
+ * and on production those paths stay in RETIRED_COMBOS and keep 301ing.
+ * Every path here must be in exactly one of the two lists (tests/int/city-gap-pages.int.spec.ts).
+ *
+ * Photos: optional real job photos (public/job-photos), captions must match the picture and
+ * never name a city, client or address. Omit the field for no photo block.
  */
-import { cityGapPagesEnabled } from '@/lib/seo-cleanup'
+import type { GridPhoto } from '@/components/sections/PhotoGrid'
+import { CITY_GAP_LIVE_PATHS, CITY_GAP_PREVIEW_PATHS, cityGapPagesEnabled } from '@/lib/seo-cleanup'
 
 import batch1 from './batch-1.json'
 
@@ -36,15 +41,18 @@ export type CityGapPage = {
   review?: CityGapReview | null
   /** Optional heading for the review block. */
   reviewHeading?: string | null
+  /** Optional real job photos, shown in a "Recent work by our crew" grid. */
+  photos?: GridPhoto[]
 }
 
 const ALL: CityGapPage[] = [...(batch1 as CityGapPage[])]
 
 const BY_PATH: ReadonlyMap<string, CityGapPage> = new Map(ALL.map((p) => [p.path, p]))
 
-/** Hand-written page for a combo path, or null (always null on production). */
+/** Hand-written page for a combo path, or null (preview-only paths are null on production). */
 export function getCityGapPage(path: string): CityGapPage | null {
-  if (!cityGapPagesEnabled()) return null
+  const live = CITY_GAP_LIVE_PATHS.includes(path)
+  if (!live && !(cityGapPagesEnabled() && CITY_GAP_PREVIEW_PATHS.includes(path))) return null
   return BY_PATH.get(path) ?? null
 }
 

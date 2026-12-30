@@ -100,13 +100,17 @@ export const CITY_PANEL_MERGE_RETIRED: Readonly<Record<string, string>> = {
 }
 
 /**
- * City gap pages (Haik approved Dec 30, 2026 via Chief, preview first): SGV combos above that
- * are being rebuilt as hand-written, city-specific pages (src/content/city-gap-pages).
+ * City gap pages (src/content/city-gap-pages): SGV combos above that are rebuilt as
+ * hand-written, city-specific pages. SGV_RETIRED_COMBOS keeps the original Oct 10 list as a
+ * record; paths below are lifted out of RETIRED_COMBOS (no 301, the page renders, hubs link
+ * to it and the sitemap lists it).
  *
- * PREVIEW ONLY. Same gate as content/preview-cities: on Vercel preview deployments these paths
- * drop out of RETIRED_COMBOS (no 301, page renders, hub links and sitemap include them). On
- * production (VERCEL_ENV === 'production') nothing changes: they keep 301ing to the city hub.
- * Going live, only after Haik OKs the preview, is a separate reviewed change to this gate.
+ * CITY_GAP_LIVE_PATHS: live on production. Batch 1 (South Pasadena, Sierra Madre, San Marino,
+ * Monrovia), go-live approved by Haik Dec 30, 2026, 7:54 AM PT.
+ *
+ * CITY_GAP_PREVIEW_PATHS: preview only. Same gate as content/preview-cities: lifted only on
+ * Vercel preview deployments; on production they keep 301ing to the city hub until Haik OKs
+ * them and they move to CITY_GAP_LIVE_PATHS.
  */
 export function cityGapPagesEnabled(): boolean {
   if (process.env.VERCEL_ENV) return process.env.VERCEL_ENV === 'preview'
@@ -114,7 +118,7 @@ export function cityGapPagesEnabled(): boolean {
   return process.env.CITY_GAP_PAGES === '1'
 }
 
-export const CITY_GAP_REBUILT_PATHS: readonly string[] = [
+export const CITY_GAP_LIVE_PATHS: readonly string[] = [
   '/electrical-repairs-south-pasadena-ca/',
   '/electrical-panel-upgrades-south-pasadena-ca/',
   '/ev-charger-installation-south-pasadena-ca/',
@@ -140,11 +144,16 @@ export const CITY_GAP_REBUILT_PATHS: readonly string[] = [
   '/emergency-electrician-monrovia-ca/',
 ]
 
-const ACTIVE_SGV_RETIRED_COMBOS: Readonly<Record<string, string>> = cityGapPagesEnabled()
-  ? Object.fromEntries(
-      Object.entries(SGV_RETIRED_COMBOS).filter(([path]) => !CITY_GAP_REBUILT_PATHS.includes(path)),
-    )
-  : SGV_RETIRED_COMBOS
+export const CITY_GAP_PREVIEW_PATHS: readonly string[] = []
+
+const CITY_GAP_LIFTED: ReadonlySet<string> = new Set([
+  ...CITY_GAP_LIVE_PATHS,
+  ...(cityGapPagesEnabled() ? CITY_GAP_PREVIEW_PATHS : []),
+])
+
+const ACTIVE_SGV_RETIRED_COMBOS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(SGV_RETIRED_COMBOS).filter(([path]) => !CITY_GAP_LIFTED.has(path)),
+)
 
 /** Every retired combo path -> its 301 destination (city hub, or merged kept post). */
 export const RETIRED_COMBOS: Readonly<Record<string, string>> = {

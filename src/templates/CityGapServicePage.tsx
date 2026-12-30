@@ -11,6 +11,7 @@ import { CTABanner } from '@/components/sections/CTABanner'
 import { ContactSection } from '@/components/sections/ContactSection'
 import { FAQAccordion } from '@/components/sections/FAQAccordion'
 import { FeatureBlocks } from '@/components/sections/FeatureBlocks'
+import { PhotoGrid } from '@/components/sections/PhotoGrid'
 import { Hero } from '@/components/sections/Hero'
 import { TrustStrip } from '@/components/sections/TrustStrip'
 import RichText from '@/components/RichText'
@@ -129,6 +130,10 @@ export function CityGapServicePage({
         items={service.features}
         tone="card"
       />
+
+      {page.photos?.length ? (
+        <PhotoGrid heading="Recent work by our crew" photos={page.photos} />
+      ) : null}
 
       {page.review && (
         <section className="py-16">
