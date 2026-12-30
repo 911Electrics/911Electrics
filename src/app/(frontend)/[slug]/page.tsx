@@ -199,7 +199,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       title: override?.title ?? `${service.navLabel} in ${city.cityName}, CA`,
       description:
         override?.description ??
-        `${service.navLabel} in ${city.cityName}, CA by 911 Construction & Electric — licensed, bonded & insured for ${svc}, with free estimates and 24/7 emergency service.`,
+        `${service.navLabel} in ${city.cityName}, CA by 911 Construction & Electric${city.plainPunctuation ? ',' : ' —'} licensed, bonded & insured for ${svc}, with free estimates and 24/7 emergency service.`,
       image: service.meta.image,
       path,
       fallbackTitle: `${service.navLabel} in ${city.cityName}, CA`,

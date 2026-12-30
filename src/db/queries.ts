@@ -2,6 +2,7 @@ import 'server-only'
 
 import { unstable_cache } from 'next/cache'
 
+import { withPreviewCityNavs } from '@/content/preview-cities'
 import { applyMediaAltOverride } from '@/content/preview-overrides/photo-caption-fixes'
 
 import { query } from './client'
@@ -144,7 +145,7 @@ export const getServicesNav = unstable_cache(
   { tags: ['services'] },
 )
 
-export const getCitiesNav = unstable_cache(
+const getCitiesNavFromDb = unstable_cache(
   async (): Promise<CityNav[]> => {
     const rows = await query<{
       id: number
@@ -167,6 +168,10 @@ export const getCitiesNav = unstable_cache(
   ['db-cities-nav'],
   { tags: ['cities'] },
 )
+
+/** DB cities plus preview-only cities (none on production; see content/preview-cities). */
+export const getCitiesNav = async (): Promise<CityNav[]> =>
+  withPreviewCityNavs(await getCitiesNavFromDb())
 
 export const getSiteSettings = unstable_cache(
   async (): Promise<SiteSettings> => {

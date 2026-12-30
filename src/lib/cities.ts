@@ -2,6 +2,7 @@ import 'server-only'
 
 import { unstable_cache } from 'next/cache'
 
+import { getPreviewCity } from '@/content/preview-cities'
 import { query } from '@/db/client'
 import { getMediaByIds } from '@/db/queries'
 import type { MediaImage, RichTextData } from '@/db/types'
@@ -18,6 +19,8 @@ export type CityDetail = {
   neighborhoods: { id: string; name: string }[]
   faqsOverride: { question: string; answer: RichTextData }[]
   meta: { title: string | null; description: string | null; image: MediaImage | null }
+  /** Code-managed preview cities only: render template separators as commas/colons, not em dashes. */
+  plainPunctuation?: boolean
 }
 
 type CityRow = {
@@ -71,7 +74,7 @@ const SELECT = `SELECT id, city_name, region, slug, path_override, hero_heading_
                        intro_override, local_notes, meta_title, meta_description, meta_image_id
                 FROM cities`
 
-export const getCityBySlug = unstable_cache(
+const getCityBySlugFromDb = unstable_cache(
   async (slug: string): Promise<CityDetail | null> => {
     const rows = await query<CityRow>(`${SELECT} WHERE slug = $1 AND _status = 'published' LIMIT 1`, [slug])
     return rows[0] ? hydrate(rows[0]) : null
@@ -79,6 +82,10 @@ export const getCityBySlug = unstable_cache(
   ['db-city-by-slug'],
   { tags: ['cities'] },
 )
+
+/** DB city, else a preview-only city (never on production; see content/preview-cities). */
+export const getCityBySlug = async (slug: string): Promise<CityDetail | null> =>
+  (await getCityBySlugFromDb(slug)) ?? getPreviewCity(slug)
 
 export const getCityByPath = unstable_cache(
   async (pathOverride: string): Promise<CityDetail | null> => {

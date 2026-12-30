@@ -94,6 +94,7 @@ const REGION_BY_CITY: Record<string, CityRegion> = {
   // Westside
   'beverly-hills': 'westside',
   'santa-monica': 'westside',
+  'pacific-palisades': 'westside',
 
   // South Bay / Long Beach
   'long-beach': 'south-bay',

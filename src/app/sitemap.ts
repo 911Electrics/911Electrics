@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { previewCityPaths } from '@/content/preview-cities'
 import { listNewDraftServiceSlugs } from '@/content/service-drafts'
 import { query } from '@/db/client'
 import { getCategoriesWithCounts } from '@/lib/posts'
@@ -63,6 +64,13 @@ async function getSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const seen = new Set(entries.map((e) => e.url))
   for (const slug of listNewDraftServiceSlugs()) {
     const url = `${base}/${slug}/`
+    if (seen.has(url)) continue
+    entries.push({ url, changeFrequency: 'weekly', priority: 0.9 })
+  }
+
+  // Preview-only city hubs (empty on production; see content/preview-cities).
+  for (const path of previewCityPaths()) {
+    const url = `${base}${path}`
     if (seen.has(url)) continue
     entries.push({ url, changeFrequency: 'weekly', priority: 0.9 })
   }
