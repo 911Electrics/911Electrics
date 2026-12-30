@@ -79,8 +79,8 @@ describe('city gap pages: photos', () => {
     }
   })
 
-  it('batch 1 pages all have photos', () => {
-    for (const p of pages.filter((x) => CITY_GAP_LIVE_PATHS.includes(x.path))) {
+  it('every page has at least two photos', () => {
+    for (const p of pages) {
       expect(p.photos?.length ?? 0, p.path).toBeGreaterThanOrEqual(2)
     }
   })
@@ -109,7 +109,7 @@ describe('city gap pages: live and preview gates', () => {
     it(`${env}: live batch paths stop 301ing, render, and hubs link to them`, async () => {
       const { cleanup, content, sc } = await load(env)
       const sources = new Set(cleanup.cleanupRedirects().map((r) => r.source))
-      expect(live).toHaveLength(23)
+      expect(live).toHaveLength(68)
       for (const p of live) {
         expect(cleanup.RETIRED_COMBOS[p.path], p.path).toBeUndefined()
         expect(sources.has(p.path), p.path).toBe(false)

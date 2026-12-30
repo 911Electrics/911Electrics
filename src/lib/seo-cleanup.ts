@@ -106,7 +106,8 @@ export const CITY_PANEL_MERGE_RETIRED: Readonly<Record<string, string>> = {
  * to it and the sitemap lists it).
  *
  * CITY_GAP_LIVE_PATHS: live on production. Batch 1 (South Pasadena, Sierra Madre, San Marino,
- * Monrovia), go-live approved by Haik Dec 30, 2026, 7:54 AM PT.
+ * Monrovia), go-live approved by Haik Dec 30, 2026, 7:54 AM PT. Batches 2 and 3 (45 pages, 9 SGV
+ * cities), go-live approved by Haik Dec 30, 2026, 8:35 AM PT.
  *
  * CITY_GAP_PREVIEW_PATHS: preview only. Same gate as content/preview-cities: lifted only on
  * Vercel preview deployments; on production they keep 301ing to the city hub until Haik OKs
@@ -142,6 +143,53 @@ export const CITY_GAP_LIVE_PATHS: readonly string[] = [
   '/new-construction-electrical-monrovia-ca/',
   '/lighting-installation-upgrades-monrovia-ca/',
   '/emergency-electrician-monrovia-ca/',
+  // Batches 2 and 3 (Alhambra, Duarte, El Monte, Temple City, Monterey Park, San Gabriel,
+  // Baldwin Park, Montebello, Rosemead), go-live approved by Haik Dec 30, 2026, 8:35 AM PT.
+  '/electrical-repairs-alhambra-ca/',
+  '/ev-charger-installation-alhambra-ca/',
+  '/new-construction-electrical-alhambra-ca/',
+  '/lighting-installation-upgrades-alhambra-ca/',
+  '/emergency-electrician-alhambra-ca/',
+  '/electrical-repairs-duarte-ca/',
+  '/ev-charger-installation-duarte-ca/',
+  '/new-construction-electrical-duarte-ca/',
+  '/lighting-installation-upgrades-duarte-ca/',
+  '/emergency-electrician-duarte-ca/',
+  '/electrical-repairs-el-monte-ca/',
+  '/ev-charger-installation-el-monte-ca/',
+  '/new-construction-electrical-el-monte-ca/',
+  '/lighting-installation-upgrades-el-monte-ca/',
+  '/emergency-electrician-el-monte-ca/',
+  '/electrical-repairs-temple-city-ca/',
+  '/ev-charger-installation-temple-city-ca/',
+  '/new-construction-electrical-temple-city-ca/',
+  '/lighting-installation-upgrades-temple-city-ca/',
+  '/emergency-electrician-temple-city-ca/',
+  '/electrical-repairs-monterey-park-ca/',
+  '/electrical-panel-upgrades-monterey-park-ca/',
+  '/new-construction-electrical-monterey-park-ca/',
+  '/lighting-installation-upgrades-monterey-park-ca/',
+  '/emergency-electrician-monterey-park-ca/',
+  '/electrical-repairs-san-gabriel-ca/',
+  '/electrical-panel-upgrades-san-gabriel-ca/',
+  '/new-construction-electrical-san-gabriel-ca/',
+  '/lighting-installation-upgrades-san-gabriel-ca/',
+  '/emergency-electrician-san-gabriel-ca/',
+  '/electrical-panel-upgrades-baldwin-park-ca/',
+  '/ev-charger-installation-baldwin-park-ca/',
+  '/new-construction-electrical-baldwin-park-ca/',
+  '/lighting-installation-upgrades-baldwin-park-ca/',
+  '/emergency-electrician-baldwin-park-ca/',
+  '/electrical-panel-upgrades-montebello-ca/',
+  '/ev-charger-installation-montebello-ca/',
+  '/new-construction-electrical-montebello-ca/',
+  '/lighting-installation-upgrades-montebello-ca/',
+  '/emergency-electrician-montebello-ca/',
+  '/electrical-panel-upgrades-rosemead-ca/',
+  '/ev-charger-installation-rosemead-ca/',
+  '/new-construction-electrical-rosemead-ca/',
+  '/lighting-installation-upgrades-rosemead-ca/',
+  '/emergency-electrician-rosemead-ca/',
 ]
 
 export const CITY_GAP_PREVIEW_PATHS: readonly string[] = []

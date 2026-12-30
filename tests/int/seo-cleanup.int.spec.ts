@@ -86,8 +86,9 @@ describe('retired service×city combos (round 1)', () => {
 
   it('isRetiredCombo / retiredComboTarget agree with the table', () => {
     expect(
+      // Rebuilt and live since Dec 30, 2026 (city gap pages batch 2)
       isRetiredCombo('ev-charger-installation-los-angeles-ca', 'electrician-alhambra-ca'),
-    ).toBe(true)
+    ).toBe(false)
     expect(
       isRetiredCombo('ev-charger-installation-los-angeles-ca', 'electrician-san-gabriel-ca'),
     ).toBe(false)
@@ -97,9 +98,8 @@ describe('retired service×city combos (round 1)', () => {
     expect(isRetiredCombo('electrical-repairs-los-angeles-ca', 'electrician-pasadena-ca')).toBe(
       false,
     )
-    expect(retiredComboTarget('new-construction-electrical-temple-city-ca')).toBe(
-      '/electrician-temple-city-ca/',
-    )
+    // Rebuilt and live since Dec 30, 2026 (city gap pages batch 2)
+    expect(retiredComboTarget('new-construction-electrical-temple-city-ca')).toBeNull()
     expect(retiredComboTarget('new-construction-electrical-pasadena-ca')).toBeNull()
     expect(serviceCityPath('electrical-repairs-los-angeles-ca', 'electrician-duarte-ca')).toBe(
       '/electrical-repairs-duarte-ca/',
@@ -117,8 +117,8 @@ describe('city panel-page merge (2026-11-10)', () => {
       '/electrical-panel-upgrades-burbank-ca/':
         '/electrician-burbank-ca-panel-upgrades-ev-chargers/',
     })
-    // 72 retired at the Oct 10 / Nov 10 cleanups, minus the 23 city gap pages rebuilt live (Dec 30)
-    expect(Object.keys(RETIRED_COMBOS)).toHaveLength(72 - 23)
+    // 72 retired at the Oct 10 / Nov 10 cleanups, minus the 68 city gap pages rebuilt live (Dec 30)
+    expect(Object.keys(RETIRED_COMBOS)).toHaveLength(72 - 68)
     for (const [source, destination] of Object.entries(CITY_PANEL_MERGE_RETIRED)) {
       expect(RETIRED_COMBOS[source]).toBe(destination)
       expect(cleanupRedirects()).toContainEqual({ source, destination, statusCode: 301 })
@@ -133,7 +133,10 @@ describe('city panel-page merge (2026-11-10)', () => {
     expect(hubServiceHref(panel, 'electrician-burbank-ca')).toBe(
       '/electrician-burbank-ca-panel-upgrades-ev-chargers/',
     )
-    expect(hubServiceHref(panel, 'electrician-baldwin-park-ca')).toBe(`/${panel}/`)
+    // Baldwin Park panel page rebuilt and live since Dec 30, 2026 (city gap pages batch 2)
+    expect(hubServiceHref(panel, 'electrician-baldwin-park-ca')).toBe(
+      '/electrical-panel-upgrades-baldwin-park-ca/',
+    )
     expect(hubServiceHref('electrical-repairs-los-angeles-ca', 'electrician-pasadena-ca')).toBe(
       '/electrical-repairs-pasadena-ca/',
     )
