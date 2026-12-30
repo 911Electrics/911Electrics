@@ -100,9 +100,6 @@ export const getServiceBySlug = unstable_cache(
         .filter((g): g is { id: string; image: MediaImage } => !!g.image),
     }
   },
-  // Preview deployments only: fresh cache key, because the shared preview Data Cache held a
-  // stale services row (83 reviews) that production had already revalidated (86). The
-  // production key is unchanged, so production cache behaviour is identical.
-  ['db-service-by-slug', ...(process.env.VERCEL_ENV === 'preview' ? ['preview-2026-12-30'] : [])],
+  ['db-service-by-slug'],
   { tags: ['services'] },
 )

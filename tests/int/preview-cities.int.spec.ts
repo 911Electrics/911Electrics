@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import {
   getPreviewCity,
@@ -10,35 +10,27 @@ import {
 import { PACIFIC_PALISADES_HUB } from '@/content/preview-cities/pacific-palisades'
 import { lexicalToPlainText } from '@/lib/schema-org'
 
-const ORIGINAL = { VERCEL_ENV: process.env.VERCEL_ENV, PREVIEW_CITIES: process.env.PREVIEW_CITIES }
-const setEnv = (vercelEnv?: string, previewCities?: string) => {
-  if (vercelEnv === undefined) delete process.env.VERCEL_ENV
-  else process.env.VERCEL_ENV = vercelEnv
-  if (previewCities === undefined) delete process.env.PREVIEW_CITIES
-  else process.env.PREVIEW_CITIES = previewCities
-}
-
 const DB = [
   { id: 1, cityName: 'Pasadena', slug: 'electrician-pasadena-ca', pathOverride: null },
   { id: 2, cityName: 'Santa Monica', slug: 'electrician-santa-monica-ca', pathOverride: null },
 ]
 
-describe('preview-only cities', () => {
-  afterEach(() => setEnv(ORIGINAL.VERCEL_ENV, ORIGINAL.PREVIEW_CITIES))
-
-  it('exposes nothing on production, even with PREVIEW_CITIES set', () => {
-    setEnv('production', '1')
-    expect(previewCitiesEnabled()).toBe(false)
-    expect(getPreviewCity('electrician-pacific-palisades-ca')).toBeNull()
-    expect(getPreviewCityHub('/electrician-pacific-palisades-ca/')).toBeNull()
-    expect(previewCityPaths()).toEqual([])
-    expect(withPreviewCityNavs(DB)).toBe(DB)
+describe('code-managed cities (Pacific Palisades, live since 2026-12-30)', () => {
+  it('is on in production', () => {
+    const prev = process.env.VERCEL_ENV
+    process.env.VERCEL_ENV = 'production'
+    try {
+      expect(previewCitiesEnabled()).toBe(true)
+      expect(getPreviewCity('electrician-pacific-palisades-ca')?.cityName).toBe('Pacific Palisades')
+      expect(getPreviewCityHub('/electrician-pacific-palisades-ca/')).not.toBeNull()
+      expect(previewCityPaths()).toEqual(['/electrician-pacific-palisades-ca/'])
+    } finally {
+      if (prev === undefined) delete process.env.VERCEL_ENV
+      else process.env.VERCEL_ENV = prev
+    }
   })
 
-  it('adds Pacific Palisades on preview deployments without reordering DB cities', () => {
-    setEnv('preview')
-    expect(getPreviewCity('electrician-pacific-palisades-ca')?.cityName).toBe('Pacific Palisades')
-    expect(previewCityPaths()).toEqual(['/electrician-pacific-palisades-ca/'])
+  it('inserts Pacific Palisades without reordering DB cities', () => {
     expect(withPreviewCityNavs(DB).map((c) => c.cityName)).toEqual([
       'Pacific Palisades',
       'Pasadena',
@@ -47,8 +39,7 @@ describe('preview-only cities', () => {
   })
 
   it('hub copy has no em dashes and no SCE program claims', () => {
-    const text = JSON.stringify(PACIFIC_PALISADES_HUB)
-    expect(text).not.toMatch(/\u2014/)
+    expect(JSON.stringify(PACIFIC_PALISADES_HUB)).not.toMatch(/\u2014/)
     const body = PACIFIC_PALISADES_HUB.blocks.map((b) => lexicalToPlainText(b.body)).join(' ')
     expect(body).not.toMatch(/Charge Ready/)
   })

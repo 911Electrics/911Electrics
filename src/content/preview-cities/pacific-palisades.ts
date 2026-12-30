@@ -4,9 +4,8 @@ import { markdownToLexical } from '@/lib/markdown-to-lexical'
 
 /**
  * Pacific Palisades city set (hub + 6 service-city pages), drafted 2026-12-30.
- * PREVIEW ONLY: Haik approved building it (Chief, Dec 30 7:21 AM PT) but NOT going live.
- * Everything here is served only when previewCitiesEnabled() is true (Vercel preview
- * deployments), so production keeps returning 404 for these URLs. No DB rows exist.
+ * Built as a preview (Haik approved the build Dec 30 7:21 AM PT); go-live approved by Haik
+ * Dec 30, 2026 7:44 AM PT after he reviewed the preview. Content lives in code; no DB rows.
  *
  * Agency facts checked Dec 30, 2026 against LADBS (Express Permit bulletin, inspections,
  * Palisades fee waiver guide), LADWP (temporary power guide, Palisades undergrounding

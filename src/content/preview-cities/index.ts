@@ -13,21 +13,18 @@ import {
 } from './pacific-palisades'
 
 /**
- * Code-managed service-area cities that exist ONLY on Vercel preview deployments.
+ * Code-managed service-area cities (no cities row). Production reads cities from the shared
+ * Supabase table, where any row renders live immediately, so Pacific Palisades was built and
+ * reviewed in code on a Vercel preview first (gated to VERCEL_ENV === 'preview'). Haik approved
+ * go-live on 2026-12-30 7:44 AM PT, so the gate now returns true everywhere.
  *
- * Production reads cities from the shared Supabase table, and any row there renders live
- * immediately, so a city awaiting Haik's review cannot be staged in the DB. Instead the city
- * lives in the repo and is merged into the city lists here, gated on VERCEL_ENV === 'preview'.
- * On production (VERCEL_ENV === 'production') every helper returns nothing, so the hub, the
- * service-city pages, the sitemap entries and the nearby-city links do not exist there.
- *
- * Going live (only after Haik OKs the preview) = remove the gate for that city, or move it to
- * a cities row, in a separate reviewed PR.
+ * The helpers merge these cities into the hub resolver, the city lists (header, service areas,
+ * nearby-city links, service x city pages) and the sitemap.
  */
 export function previewCitiesEnabled(): boolean {
-  if (process.env.VERCEL_ENV) return process.env.VERCEL_ENV === 'preview'
-  // Local dev / CI only (no VERCEL_ENV): opt in explicitly.
-  return process.env.PREVIEW_CITIES === '1'
+  // Pacific Palisades go-live approved by Haik on 2026-12-30 at 7:44 AM PT, after he reviewed
+  // the preview. The city is now on in every environment, including production.
+  return true
 }
 
 const PACIFIC_PALISADES_ID = -1001
