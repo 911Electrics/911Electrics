@@ -19,6 +19,7 @@ import type { GridPhoto } from '@/components/sections/PhotoGrid'
 import { CITY_GAP_LIVE_PATHS, CITY_GAP_PREVIEW_PATHS, cityGapPagesEnabled } from '@/lib/seo-cleanup'
 
 import batch1 from './batch-1.json'
+import batch2 from './batch-2.json'
 
 export type CityGapReview = { quote: string; name: string; source: 'Google' | 'Yelp' }
 
@@ -45,7 +46,7 @@ export type CityGapPage = {
   photos?: GridPhoto[]
 }
 
-const ALL: CityGapPage[] = [...(batch1 as CityGapPage[])]
+const ALL: CityGapPage[] = [...(batch1 as CityGapPage[]), ...(batch2 as CityGapPage[])]
 
 const BY_PATH: ReadonlyMap<string, CityGapPage> = new Map(ALL.map((p) => [p.path, p]))
 

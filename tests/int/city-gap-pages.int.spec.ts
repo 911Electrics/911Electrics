@@ -79,8 +79,8 @@ describe('city gap pages: photos', () => {
     }
   })
 
-  it('batch 1 pages all have photos', () => {
-    for (const p of pages.filter((x) => CITY_GAP_LIVE_PATHS.includes(x.path))) {
+  it('every page has at least two photos', () => {
+    for (const p of pages) {
       expect(p.photos?.length ?? 0, p.path).toBeGreaterThanOrEqual(2)
     }
   })
