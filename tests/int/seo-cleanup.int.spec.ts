@@ -117,7 +117,8 @@ describe('city panel-page merge (2026-11-10)', () => {
       '/electrical-panel-upgrades-burbank-ca/':
         '/electrician-burbank-ca-panel-upgrades-ev-chargers/',
     })
-    expect(Object.keys(RETIRED_COMBOS)).toHaveLength(72)
+    // 72 retired at the Oct 10 / Nov 10 cleanups, minus the 23 city gap pages rebuilt live (Dec 30)
+    expect(Object.keys(RETIRED_COMBOS)).toHaveLength(72 - 23)
     for (const [source, destination] of Object.entries(CITY_PANEL_MERGE_RETIRED)) {
       expect(RETIRED_COMBOS[source]).toBe(destination)
       expect(cleanupRedirects()).toContainEqual({ source, destination, statusCode: 301 })

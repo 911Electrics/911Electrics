@@ -14,6 +14,7 @@ import {
   getCityPageTemplate,
 } from '@/lib/queries'
 import { applyServiceDraft } from '@/content/service-drafts'
+import { getCityGapPage } from '@/content/city-gap-pages'
 import { laEmergencyMetaDescription } from '@/lib/review-count-overrides'
 import { retiredComboTarget, serviceCityPath } from '@/lib/service-city'
 import { getServiceCity } from '@/lib/service-city.server'
@@ -22,6 +23,7 @@ import { BlogPostPage } from '@/templates/BlogPostPage'
 import { CityPanelMergePage } from '@/templates/CityPanelMergePage'
 import { getCityPanelMerge } from '@/content/city-panel-merge'
 import { CityPage } from '@/templates/CityPage'
+import { CityGapServicePage } from '@/templates/CityGapServicePage'
 import { ServiceCityPage } from '@/templates/ServiceCityPage'
 import { ServicePage } from '@/templates/ServicePage'
 import { buildMeta } from '@/utilities/buildMeta'
@@ -98,6 +100,21 @@ export default async function RootSlugPage({ params: paramsPromise }: Args) {
     return <CityPageWrapper city={resolved.doc} siteSettings={siteSettings} />
   }
   if (resolved.type === 'service-city') {
+    // Hand-written city gap pages (content/city-gap-pages) replace the generic combo copy.
+    const gapPage = getCityGapPage(serviceCityPath(resolved.service.slug, resolved.city.slug))
+    if (gapPage) {
+      const [gapCities, gapServices] = await Promise.all([getCitiesNav(), getServicesNav()])
+      return (
+        <CityGapServicePage
+          cities={gapCities}
+          city={resolved.city}
+          page={gapPage}
+          service={resolved.service}
+          services={gapServices}
+          siteSettings={siteSettings}
+        />
+      )
+    }
     const cities = await getCitiesNav()
     return (
       <ServiceCityPage
@@ -186,6 +203,18 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       path: c.pathOverride || `/${c.slug}/`,
       fallbackTitle: `Electrician in ${c.cityName}, CA`,
     })
+  }
+  if (resolved.type === 'service-city') {
+    const gapPage = getCityGapPage(serviceCityPath(resolved.service.slug, resolved.city.slug))
+    if (gapPage) {
+      return buildMeta({
+        title: gapPage.metaTitle,
+        description: gapPage.metaDescription,
+        image: resolved.service.meta.image,
+        path: gapPage.path,
+        fallbackTitle: gapPage.metaTitle,
+      })
+    }
   }
   if (resolved.type === 'service-city') {
     const { service, city } = resolved
