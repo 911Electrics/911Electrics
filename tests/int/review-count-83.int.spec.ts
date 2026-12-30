@@ -14,7 +14,8 @@ import { ServicePage } from '@/templates/ServicePage'
 
 const STALE =
   'Licensed 24/7 emergency electrician in Los Angeles. Call 747-255-8595 day or night, weekends and holidays. CSLB #1027421. 5.0 on Google (79 reviews).'
-const CURRENT = STALE.replace('(79 reviews)', '(83 reviews)')
+const STORED = STALE.replace('(79 reviews)', '(83 reviews)')
+const CURRENT = STALE.replace('(79 reviews)', '(86 reviews)')
 
 const siteSettings = {
   businessName: '911 Construction & Electric Inc.',
@@ -63,7 +64,7 @@ describe('review count 83: LA emergency Service schema', () => {
     expect(getPreviewOverride('/emergency-electrician-los-angeles-ca/')).not.toBeNull()
   })
 
-  it('compact-branch schema for emergency-electrician-los-angeles-ca says 83, not 79', () => {
+  it('compact-branch schema for emergency-electrician-los-angeles-ca says 86, not 79 or 83', () => {
     const html = renderToStaticMarkup(
       React.createElement(ServicePage, {
         service: service('emergency-electrician-los-angeles-ca', STALE),
@@ -74,7 +75,8 @@ describe('review count 83: LA emergency Service schema', () => {
     expect(descs.length).toBeGreaterThan(0)
     for (const d of descs) expect(d).toBe(CURRENT)
     expect(html).not.toContain('(79 reviews)')
-    expect(html).toContain('5.0 on Google (83 reviews)')
+    expect(html).not.toContain('(83 reviews)')
+    expect(html).toContain('5.0 on Google (86 reviews)')
   })
 
   it('other service slugs keep their schema description unchanged', () => {
@@ -93,6 +95,7 @@ describe('review count 83: LA emergency Service schema', () => {
 
   it('helper only changes the LA emergency slug and only the number', () => {
     expect(laEmergencyMetaDescription('emergency-electrician-los-angeles-ca', STALE)).toBe(CURRENT)
+    expect(laEmergencyMetaDescription('emergency-electrician-los-angeles-ca', STORED)).toBe(CURRENT)
     for (const slug of [
       'emergency-electrician-west-hills-ca',
       'emergency-electrician-studio-city-ca',
