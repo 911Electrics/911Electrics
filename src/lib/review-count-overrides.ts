@@ -10,8 +10,8 @@
  * Only the number changes; all other wording is untouched.
  */
 const LA_EMERGENCY_SLUG = 'emergency-electrician-los-angeles-ca'
-const STALE = '5.0 on Google (79 reviews)'
-const CURRENT = '5.0 on Google (83 reviews)'
+const STALE = '5.0 on Google (83 reviews)'
+const CURRENT = '5.0 on Google (86 reviews)'
 
 export function laEmergencyMetaDescription<T extends string | null | undefined>(
   slug: string,
