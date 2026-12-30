@@ -94,7 +94,7 @@ export function Hero({
         <div className="rounded-2xl bg-white p-6 shadow-2xl" id="quote">
           <h2 className="text-xl font-bold text-navy-950">Get Your Free Quote</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            We respond fast — usually within 15 minutes.
+            We respond fast, usually within 15 minutes.
           </p>
           <QuoteForm defaultService={defaultService} formLocation="hero" />
         </div>
