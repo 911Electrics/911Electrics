@@ -129,13 +129,24 @@ export function ServiceCityPage({
 
       <section className="py-16">
         <div className="container max-w-4xl">
-          <p className="text-lg leading-relaxed text-navy-900">
-            Need {svcLower} in {city.cityName}
-            {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
-            contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
-            surrounding area{plain ? ',' : ' —'} with the permits, code compliance and clean
-            workmanship every job deserves.
-          </p>
+          {/* Code-managed preview cities get plain punctuation; DB cities keep the original markup verbatim. */}
+          {plain ? (
+            <p className="text-lg leading-relaxed text-navy-900">
+              Need {svcLower} in {city.cityName}
+              {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
+              contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
+              surrounding area, with the permits, code compliance and clean workmanship every job
+              deserves.
+            </p>
+          ) : (
+            <p className="text-lg leading-relaxed text-navy-900">
+              Need {svcLower} in {city.cityName}
+              {regionSuffix}? {siteSettings.businessName} is a licensed, bonded and insured electrical
+              contractor (CA Lic. #{siteSettings.licenseNumber}) serving {city.cityName} and the
+              surrounding area — with the permits, code compliance and clean workmanship every job
+              deserves.
+            </p>
+          )}
           {guideLink && (
             <p className="mt-4 text-lg leading-relaxed text-navy-900">
               {guideLink.lead}{' '}
