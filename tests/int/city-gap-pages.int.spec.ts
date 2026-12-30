@@ -109,7 +109,7 @@ describe('city gap pages: live and preview gates', () => {
     it(`${env}: live batch paths stop 301ing, render, and hubs link to them`, async () => {
       const { cleanup, content, sc } = await load(env)
       const sources = new Set(cleanup.cleanupRedirects().map((r) => r.source))
-      expect(live).toHaveLength(23)
+      expect(live).toHaveLength(68)
       for (const p of live) {
         expect(cleanup.RETIRED_COMBOS[p.path], p.path).toBeUndefined()
         expect(sources.has(p.path), p.path).toBe(false)
